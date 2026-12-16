@@ -1,0 +1,13 @@
+.root {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.root canvas {
+  display: block;
+  width: 1px;
+  height: 1px;
+}

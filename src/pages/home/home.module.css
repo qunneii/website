@@ -1,0 +1,31 @@
+/* The home page owns its black palette; other pages keep the default theme. */
+:global(html):has(.page) {
+  --color-bg: var(--color-black);
+  --color-fg: var(--color-white);
+  --color-line: transparent;
+  --color-focus: var(--accent-lime);
+  color-scheme: dark;
+}
+
+/* No global "Home" link on the homepage itself. */
+:global(body):has(.page) :global(header) {
+  display: none;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  min-height: 100dvh;
+  padding: var(--space-md) var(--space-lg) var(--space-lg);
+  background: var(--color-black);
+  color: var(--color-white);
+  overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding-inline: var(--space-md);
+    gap: var(--space-lg);
+  }
+}

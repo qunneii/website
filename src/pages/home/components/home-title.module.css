@@ -1,0 +1,100 @@
+.title {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: 800;
+  line-height: 0.84;
+  letter-spacing: -0.065em;
+  text-transform: lowercase;
+}
+
+.line {
+  display: block;
+  white-space: nowrap;
+}
+
+.hey {
+  padding-left: 0.04em;
+}
+
+.name {
+  margin-block: 0.02em 0.14em;
+  font-size: 1.95em;
+  line-height: 0.8;
+}
+
+/* White at rest, marked as interactive by a lime underline; full lime + glow on hover/focus. */
+.nameLink {
+  color: var(--color-white);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-lime);
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.08em;
+  text-shadow: 0 0 0 transparent;
+  transition:
+    color 320ms var(--ease),
+    text-shadow 420ms var(--ease),
+    text-decoration-color 320ms var(--ease);
+}
+
+.nameLink:hover,
+.nameLink:focus-visible {
+  color: var(--accent-lime);
+  text-decoration-color: transparent;
+  text-shadow:
+    0 0 0.12em rgb(200 255 0 / 45%),
+    0 0 0.4em rgb(200 255 0 / 18%);
+}
+
+.nameLink:focus-visible {
+  outline-offset: 0.05em;
+}
+
+/* Touch screens have no hover: show the lime name from the start. */
+@media (hover: none) {
+  .nameLink {
+    color: var(--accent-lime);
+  }
+}
+
+.role {
+  align-self: flex-end;
+}
+
+.roleEnd {
+  margin-right: -0.04em;
+}
+
+.aside {
+  font-size: 0.32em;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  vertical-align: top;
+  color: var(--color-muted);
+}
+
+@media (max-width: 640px) {
+  .title {
+    justify-content: flex-end;
+    font-size: min(16vw, 9dvh);
+    line-height: 0.88;
+  }
+
+  .name {
+    font-size: 1.55em;
+  }
+
+  .role {
+    align-self: flex-start;
+  }
+
+  .aside {
+    display: block;
+    margin-top: 0.4em;
+    font-size: 0.38em;
+    text-align: right;
+  }
+}

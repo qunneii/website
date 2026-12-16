@@ -1,0 +1,18 @@
+.spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle 38rem at var(--x, 50%) var(--y, 30%),
+    rgb(255 255 255 / 0.75),
+    rgb(255 255 255 / 0.25) 40%,
+    transparent 70%
+  );
+  transition: opacity 1200ms ease;
+}
+
+.spotlight[data-active] {
+  opacity: 1;
+}

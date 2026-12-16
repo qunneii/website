@@ -1,0 +1,15 @@
+.placed {
+  position: absolute;
+  z-index: 3;
+  left: var(--dx);
+  top: var(--dy);
+  width: var(--dw);
+}
+
+@media (max-width: 640px) {
+  .placed {
+    left: var(--mx);
+    top: var(--my);
+    width: var(--mw);
+  }
+}

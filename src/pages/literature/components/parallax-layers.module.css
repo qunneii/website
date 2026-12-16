@@ -1,0 +1,88 @@
+.layers {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.texture {
+  position: absolute;
+  display: block;
+  height: auto;
+  filter: grayscale(1) contrast(1.1);
+  mix-blend-mode: multiply;
+  opacity: 0.16;
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 40%, transparent 100%);
+}
+
+.textureTop {
+  top: 24vw;
+  left: 34vw;
+  width: 52vw;
+}
+
+.textureLow {
+  top: 196vw;
+  left: -4vw;
+  width: 56vw;
+}
+
+.mark {
+  position: absolute;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  line-height: 1;
+  color: rgb(246 246 244 / 0.08);
+  user-select: none;
+}
+
+.markOne {
+  top: 92vw;
+  left: 58vw;
+  font-size: 30vw;
+}
+
+.markTwo {
+  top: 150vw;
+  left: 2vw;
+  font-size: 24vw;
+}
+
+.markThree {
+  top: 236vw;
+  left: 66vw;
+  font-size: 22vw;
+}
+
+@media (max-width: 640px) {
+  .textureTop {
+    top: 110vw;
+    left: 10vw;
+    width: 110vw;
+  }
+
+  .textureLow {
+    top: 560vw;
+    left: -20vw;
+    width: 120vw;
+  }
+
+  .markOne {
+    top: 280vw;
+    left: 40vw;
+    font-size: 60vw;
+  }
+
+  .markTwo {
+    top: 480vw;
+    left: 0;
+    font-size: 50vw;
+  }
+
+  .markThree {
+    top: 740vw;
+    left: 30vw;
+    font-size: 50vw;
+  }
+}

@@ -1,0 +1,51 @@
+.text {
+  margin: 0;
+  font-family: var(--font-serif);
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.word {
+  white-space: nowrap;
+}
+
+.char {
+  transition: opacity 600ms ease;
+}
+
+.title {
+  font-size: 12vw;
+  font-weight: 300;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: #f4f3ef;
+}
+
+.work {
+  font-size: 4.6vw;
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.005em;
+  color: #16171a;
+}
+
+.note {
+  font-size: 2.2vw;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #f3f2ee;
+}
+
+@media (max-width: 640px) {
+  .title {
+    font-size: 18vw;
+  }
+
+  .work {
+    font-size: 9vw;
+  }
+
+  .note {
+    font-size: 5.2vw;
+  }
+}

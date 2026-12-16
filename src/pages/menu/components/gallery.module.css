@@ -1,0 +1,136 @@
+/*
+ * Three hand-made asymmetrical compositions (data-layout a/b/c), each defined
+ * for desktop, tablet and mobile. Items sit on a column grid: in the same row
+ * they never share columns, and rows stack, so images cannot overlap.
+ * Vertical offsets are margins, which the grid rows grow to contain.
+ */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1.5rem, 3vw, 3rem);
+  row-gap: clamp(4rem, 8vw, 8rem);
+  align-items: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  min-width: 0;
+}
+
+.link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.frame {
+  display: block;
+  overflow: hidden;
+  background: #fff;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* fills the frame without stretching */
+  transition:
+    transform 1200ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 600ms ease;
+}
+
+.caption {
+  display: block;
+  max-width: 30ch;
+  margin-top: 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  color: #5f5f5f;
+  transition: color 400ms ease;
+}
+
+.link:hover .image {
+  transform: scale(1.02);
+}
+
+.link:hover .caption,
+.link:focus-visible .caption {
+  color: #111;
+}
+
+.link:focus-visible {
+  outline: 1px solid #111;
+  outline-offset: 0.6rem;
+}
+
+/* ---------- Desktop: 12 columns ---------- */
+
+/* a — large left, small high on the right, medium below in between */
+.gallery[data-layout="a"] .item:nth-child(1) { grid-column: 1 / span 5; grid-row: 1; }
+.gallery[data-layout="a"] .item:nth-child(2) { grid-column: 8 / span 3; grid-row: 1; margin-top: 12vw; }
+.gallery[data-layout="a"] .item:nth-child(3) { grid-column: 5 / span 4; grid-row: 2; }
+
+/* b — medium low on the left, large on the right, small further left below */
+.gallery[data-layout="b"] .item:nth-child(1) { grid-column: 2 / span 4; grid-row: 1; margin-top: 9vw; }
+.gallery[data-layout="b"] .item:nth-child(2) { grid-column: 7 / span 5; grid-row: 1; }
+.gallery[data-layout="b"] .item:nth-child(3) { grid-column: 1 / span 3; grid-row: 2; margin-left: 30%; }
+
+/* c — small high on the left, medium centre, large lower right */
+.gallery[data-layout="c"] .item:nth-child(1) { grid-column: 1 / span 3; grid-row: 1; margin-top: 4vw; }
+.gallery[data-layout="c"] .item:nth-child(2) { grid-column: 5 / span 4; grid-row: 1; margin-top: 14vw; }
+.gallery[data-layout="c"] .item:nth-child(3) { grid-column: 7 / span 5; grid-row: 2; margin-left: 15%; }
+
+/* ---------- Tablet: 8 columns ---------- */
+
+@media (max-width: 1024px) {
+  .gallery {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    column-gap: 2rem;
+    row-gap: 5rem;
+  }
+
+  .gallery[data-layout="a"] .item:nth-child(1) { grid-column: 1 / span 4; grid-row: 1; margin: 0; }
+  .gallery[data-layout="a"] .item:nth-child(2) { grid-column: 6 / span 3; grid-row: 1; margin: 22vw 0 0; }
+  .gallery[data-layout="a"] .item:nth-child(3) { grid-column: 3 / span 5; grid-row: 2; margin: 0; }
+
+  .gallery[data-layout="b"] .item:nth-child(1) { grid-column: 1 / span 4; grid-row: 1; margin: 14vw 0 0; }
+  .gallery[data-layout="b"] .item:nth-child(2) { grid-column: 5 / span 4; grid-row: 1; margin: 0 0 0 12%; }
+  .gallery[data-layout="b"] .item:nth-child(3) { grid-column: 2 / span 3; grid-row: 2; margin: 0; }
+
+  .gallery[data-layout="c"] .item:nth-child(1) { grid-column: 1 / span 3; grid-row: 1; margin: 6vw 0 0; }
+  .gallery[data-layout="c"] .item:nth-child(2) { grid-column: 5 / span 4; grid-row: 1; margin: 18vw 0 0; }
+  .gallery[data-layout="c"] .item:nth-child(3) { grid-column: 2 / span 5; grid-row: 2; margin: 0; }
+}
+
+/* ---------- Mobile: one staggered column, different widths and sides ---------- */
+
+@media (max-width: 640px) {
+  .gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 4.5rem;
+  }
+
+  .gallery[data-layout="a"] .item:nth-child(1) { width: 84%; margin: 0; align-self: flex-start; }
+  .gallery[data-layout="a"] .item:nth-child(2) { width: 56%; margin: 0; align-self: flex-end; }
+  .gallery[data-layout="a"] .item:nth-child(3) { width: 70%; margin: 0 0 0 10%; align-self: flex-start; }
+
+  .gallery[data-layout="b"] .item:nth-child(1) { width: 62%; margin: 0; align-self: flex-end; }
+  .gallery[data-layout="b"] .item:nth-child(2) { width: 86%; margin: 0; align-self: flex-start; }
+  .gallery[data-layout="b"] .item:nth-child(3) { width: 54%; margin: 0 0 0 24%; align-self: flex-start; }
+
+  .gallery[data-layout="c"] .item:nth-child(1) { width: 58%; margin: 0 0 0 6%; align-self: flex-start; }
+  .gallery[data-layout="c"] .item:nth-child(2) { width: 80%; margin: 0; align-self: flex-end; }
+  .gallery[data-layout="c"] .item:nth-child(3) { width: 66%; margin: 0; align-self: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link:hover .image {
+    transform: none;
+  }
+}

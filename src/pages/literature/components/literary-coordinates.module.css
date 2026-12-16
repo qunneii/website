@@ -1,0 +1,83 @@
+.slot {
+  z-index: 6;
+}
+
+.coordinate {
+  position: relative;
+  display: inline-block;
+}
+
+.label {
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  color: rgb(30 31 36 / 0.62);
+  cursor: pointer;
+  transition: color 500ms ease;
+}
+
+.label:hover,
+.label:focus-visible,
+.coordinate[data-open] .label {
+  color: #111;
+}
+
+.label:focus-visible {
+  outline: 1px solid #111;
+  outline-offset: 4px;
+}
+
+.note {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: max-content;
+  max-width: min(16rem, 60vw);
+  padding-top: 0.25rem;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.3;
+  color: #f4f3ef;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-0.25rem);
+  transition:
+    opacity 700ms ease,
+    transform 700ms ease,
+    visibility 0s 700ms;
+}
+
+.coordinate[data-align="right"] .note {
+  left: auto;
+  right: 0;
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .coordinate[data-align-m="left"] .note {
+    left: 0;
+    right: auto;
+    text-align: left;
+  }
+
+  .coordinate[data-align-m="right"] .note {
+    left: auto;
+    right: 0;
+    text-align: right;
+  }
+}
+
+.coordinate:hover .note,
+.coordinate:focus-within .note,
+.coordinate[data-open] .note {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 700ms ease,
+    transform 700ms ease;
+}

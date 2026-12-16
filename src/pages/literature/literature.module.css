@@ -1,0 +1,68 @@
+/* Page palette; the global header (Home link) is hidden here. */
+:global(html):has(.page) {
+  --color-bg: #babdc8;
+  --color-fg: #16171a;
+  --color-line: transparent;
+  --color-focus: #16171a;
+  color-scheme: light;
+}
+
+:global(body):has(.page) :global(header) {
+  display: none;
+}
+
+.page {
+  position: relative;
+  overflow: hidden; /* keeps dragged pieces and drifting layers from widening the page */
+  background: linear-gradient(to bottom, #888a93 0%, #babdc8 100%);
+  color: #16171a;
+  animation: appear 1200ms ease both;
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.stage {
+  position: relative;
+  height: var(--stage-d);
+}
+
+.nav {
+  position: absolute;
+  z-index: 10;
+  top: clamp(1rem, 2.4vw, 2rem);
+  left: clamp(1rem, 2.4vw, 2rem);
+}
+
+.back {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: rgb(22 23 26 / 0.7);
+  text-decoration: none;
+  transition: color 400ms ease;
+}
+
+.back:hover,
+.back:focus-visible {
+  color: #000;
+}
+
+.backEnd {
+  position: absolute;
+  z-index: 10;
+  left: 8vw;
+  bottom: 6vw;
+}
+
+@media (max-width: 640px) {
+  .stage {
+    height: var(--stage-m);
+  }
+
+  .backEnd {
+    bottom: 10vw;
+  }
+}

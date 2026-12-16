@@ -1,0 +1,53 @@
+:root {
+  color-scheme: light dark;
+
+  --font-sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Helvetica Neue", "Arial Black", Inter, Arial, sans-serif;
+  --font-serif: "Cormorant Garamond", Garamond, "Times New Roman", serif;
+  --font-rounded: "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  --color-bg: #f6f5f2;
+  --color-fg: #1a1a1a;
+  --color-muted: #4d4a45;
+  --color-line: #d8d4cc;
+  --color-focus: #1a1a1a;
+  --color-inverse: #f6f5f2;
+
+  --color-black: #000;
+  --color-white: #fff;
+  --accent-lime: #c8ff00;
+  --accent-mint: #3dff9a;
+  --accent-cyan: #00f0ff;
+
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1.25rem;
+  --space-lg: clamp(1.5rem, 4vw, 3rem);
+  --space-xl: clamp(2.5rem, 8vw, 6rem);
+
+  --page-width: 72rem;
+  --header-height: 4rem;
+
+  --text-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --text-display: clamp(3rem, min(11.5vw, 13.5dvh), 13rem);
+  --text-title: clamp(2rem, 1.4rem + 2vw, 3.25rem);
+
+  --duration: 200ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Keep in sync with src/utils/breakpoints.ts */
+  --bp-mobile: 640px;
+  --bp-tablet: 1024px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #121212;
+    --color-fg: #f3f1ec;
+    --color-muted: #c2beb6;
+    --color-line: #2c2c2c;
+    --color-focus: #f3f1ec;
+    --color-inverse: #121212;
+  }
+}

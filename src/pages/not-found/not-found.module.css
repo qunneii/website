@@ -1,0 +1,22 @@
+.page {
+  width: min(100% - (var(--space-lg) * 2), var(--page-width));
+  margin-inline: auto;
+  padding-block: var(--space-xl);
+}
+
+.title {
+  font-size: var(--text-title);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.lede {
+  margin-top: var(--space-md);
+}
+
+@media (max-width: 640px) {
+  .page {
+    width: min(100% - (var(--space-md) * 2), var(--page-width));
+  }
+}

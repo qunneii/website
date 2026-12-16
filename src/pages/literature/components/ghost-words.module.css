@@ -1,0 +1,38 @@
+.slot {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.word {
+  --reveal: 0;
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: calc(1.5vw * var(--size));
+  font-weight: 300;
+  white-space: nowrap;
+  color: #f6f5f1;
+  opacity: calc(0.05 + var(--reveal) * var(--strength));
+  filter: blur(calc((1 - var(--reveal)) * 3px));
+  transition:
+    opacity 2400ms ease,
+    filter 2400ms ease;
+}
+
+/* Cursor-driven words are eased in JavaScript; no extra CSS delay. */
+.word[data-ghost="near"] {
+  transition: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .word[data-ghost="near"] {
+    transition:
+      opacity 2400ms ease,
+      filter 2400ms ease;
+  }
+}
+
+@media (max-width: 640px) {
+  .word {
+    font-size: calc(3.6vw * var(--size));
+  }
+}
